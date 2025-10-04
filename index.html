@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's - Historia, Visión, Misión y Productos</title>
+    <!-- Carga de Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Uso de la fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para la fuente y la animación de desvanecimiento */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Gris claro de fondo */
+        }
+
+        /* Clase para el efecto de transición (fade-in) */
+        .content-transition {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Clase que aplica el estado final de la animación (visible) */
+        .content-show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo para los botones principales */
+        .nav-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Efecto al pasar el mouse o al hacer clic */
+        .nav-button:hover, .nav-button.active {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Estilo específico para el texto 'M' de McDonald's */
+        .m-logo {
+            font-size: 3rem; /* Tamaño grande */
+            line-height: 1;
+            font-weight: 900; /* Extra bold */
+            text-shadow: 2px 2px 0 #eab308; /* Sombra amarilla para profundidad */
+        }
+
+        /* Asegura que el contenedor principal ocupe casi toda la altura visible */
+        #main-container {
+            min-height: calc(100vh - 80px); /* Restamos la altura del header/footer si existieran */
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-400 selection:text-red-700">
+
+    <!-- Encabezado Estilo McDonald's -->
+    <header class="bg-red-600 shadow-xl p-4 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <h1 class="text-white text-3xl font-extrabold flex items-center">
+                <span class="m-logo text-yellow-400 mr-2">M</span>
+                <span class="hidden sm:inline">McDonald's Digital</span>
+                <span class="sm:hidden">Digital</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal y Botones de Navegación -->
+    <main id="main-container" class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- Área de Botones -->
+        <div id="button-container" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <button id="historia" class="nav-button bg-yellow-400 text-red-700 font-bold py-3 px-6 rounded-xl hover:bg-yellow-300 active" onclick="showContent('historia')">
+                <span class="text-lg sm:text-xl">🍔 Historia</span>
+            </button>
+            <button id="vision" class="nav-button bg-yellow-400 text-red-700 font-bold py-3 px-6 rounded-xl hover:bg-yellow-300" onclick="showContent('vision')">
+                <span class="text-lg sm:text-xl">🌟 Visión</span>
+            </button>
+            <button id="mision" class="nav-button bg-yellow-400 text-red-700 font-bold py-3 px-6 rounded-xl hover:bg-yellow-300" onclick="showContent('mision')">
+                <span class="text-lg sm:text-xl">🎯 Misión</span>
+            </button>
+            <button id="productos" class="nav-button bg-yellow-400 text-red-700 font-bold py-3 px-6 rounded-xl hover:bg-yellow-300" onclick="showContent('productos')">
+                <span class="text-lg sm:text-xl">🍟 Productos</span>
+            </button>
+        </div>
+
+        <!-- Tarjeta de Contenido Dinámico -->
+        <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-2xl">
+            <h2 id="content-title" class="text-3xl sm:text-4xl font-extrabold text-red-700 mb-4 content-transition content-show"></h2>
+            <div id="content-body" class="text-gray-700 text-base sm:text-xl leading-relaxed content-transition content-show"></div>
+            <!-- Imagen de Placeholder (ajustada al tema) -->
+            <img id="content-image" src="https://placehold.co/600x300/fcd34d/b91c1c?text=¡Bienvenidos!&font=inter" alt="Imagen representativa de McDonald's" class="mt-8 w-full h-auto object-cover rounded-xl shadow-md content-transition content-show" onerror="this.onerror=null; this.src='https://placehold.co/600x300/fcd34d/b91c1c?text=Imagen';">
+        </div>
+    </main>
+
+    <!-- Pie de página simple -->
+    <footer class="bg-gray-200 text-center p-4 text-sm text-gray-500 mt-8">
+        &copy; 2025 McDonald's Mockup Digital. Creado con fines educativos.
+    </footer>
+
+    <script>
+        // Mapeo de contenidos para cada botón
+        const contentMap = {
+            historia: {
+                title: "Historia: La Revolución de la Comida Rápida",
+                text: "McDonald's comenzó en 1940 con los hermanos Richard y Maurice McDonald. Sin embargo, la verdadera revolución llegó en 1955 cuando Ray Kroc, un vendedor de máquinas de malteadas, se asoció con ellos y comenzó a expandir la franquicia a nivel global, transformando el concepto de la comida rápida con su eficiente 'Sistema de Servicio Speedee'.",
+                image: "https://placehold.co/600x300/fcd34d/b91c1c?text=Historia+1955"
+            },
+            vision: {
+                title: "Visión: Ser la Marca Favorita del Mundo",
+                text: "Nuestra visión es movernos con rapidez para ofrecer experiencias excepcionales y deleitar a nuestros consumidores con alimentos de alta calidad, promoviendo prácticas sostenibles y responsables. Queremos ser reconocidos como el mejor lugar para comer y trabajar en cada comunidad.",
+                image: "https://placehold.co/600x300/fcd34d/b91c1c?text=Visión+Futuro"
+            },
+            mision: {
+                title: "Misión: Servir Comida de Calidad con una Sonrisa",
+                text: "Estamos comprometidos a hacer de cada visita una experiencia positiva para nuestros clientes. Nuestra misión es ofrecer valor y conveniencia en un ambiente limpio y acogedor, sirviendo comida de calidad, producida de forma ética y sostenible. Queremos superar las expectativas en cada pedido.",
+                image: "https://placehold.co/600x300/fcd34d/b91c1c?text=Misión+Servicio"
+            },
+            productos: {
+                title: "Productos: Nuestros Íconos Globales",
+                text: "Ofrecemos una amplia gama de productos que incluyen nuestras icónicas Big Mac, las papas fritas mundialmente famosas, el Cuarto de Libra con Queso, y nuestra línea McCafé de bebidas calientes y postres. Siempre estamos innovando con opciones más saludables, desayunos y nuevos sabores de temporada.",
+                image: "https://placehold.co/600x300/fcd34d/b91c1c?text=Productos+Frescos"
+            }
+        };
+
+        // Elementos del DOM
+        const contentTitle = document.getElementById('content-title');
+        const contentBody = document.getElementById('content-body');
+        const contentImage = document.getElementById('content-image');
+        const buttons = document.querySelectorAll('.nav-button');
+
+        /**
+         * Maneja el cambio de contenido con animación de fade-in.
+         * @param {string} category - La clave de la categoría (historia, vision, etc.).
+         */
+        function showContent(category) {
+            const data = contentMap[category];
+
+            if (!data) return; // Salir si la categoría no existe
+
+            // 1. Desactivar el botón activo y activar el nuevo
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            document.getElementById(category).classList.add('active');
+
+            // 2. Aplicar la clase de transición para iniciar el fade-out (ocultar)
+            [contentTitle, contentBody, contentImage].forEach(el => {
+                el.classList.remove('content-show');
+            });
+
+            // 3. Esperar a que termine el fade-out (usamos un timeout corto de 100ms)
+            setTimeout(() => {
+                // 4. Actualizar el contenido
+                contentTitle.textContent = data.title;
+                contentBody.textContent = data.text;
+                contentImage.src = data.image; // Cambia la imagen
+
+                // 5. Aplicar la clase para iniciar el fade-in (mostrar)
+                // Se hace en el siguiente ciclo del navegador (0ms) para que la transición funcione
+                setTimeout(() => {
+                    [contentTitle, contentBody, contentImage].forEach(el => {
+                        el.classList.add('content-show');
+                    });
+                }, 100); 
+
+            }, 100); // 100ms para asegurar el efecto de desvanecimiento
+        }
+
+        // Cargar el contenido de 'Historia' por defecto al cargar la página
+        window.onload = () => {
+            showContent('historia');
+        };
+
+    </script>
+</body>
+</html>
